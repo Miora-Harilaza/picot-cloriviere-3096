@@ -1,8 +1,7 @@
 import { useState } from 'react';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Facebook, Heart, HeartPulse, MapPin, Megaphone, Menu, Trophy, X } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Heart, HeartPulse, MapPin, Megaphone, Trophy } from 'lucide-react';
 
-const official = 'https://www.oscape.org';
-const nav = [ ['Le réseau', '#reseau'], ['Nos actions', '#actions'], ['Actualités', '#actualites'], ['Agir avec nous', '#agir'] ];
+import { Spark } from '../components/site-layout';
 const photos = [
   { src: 'hero', alt: 'Trois enfants souriants, bras dessus bras dessous à Antsirabe', caption: 'Grandir ensemble', pos: '48% 48%' },
   { src: 'ensemble', alt: 'Groupe d’enfants lors d’une activité en plein air', caption: 'La force du collectif', pos: '50% 49%' },
@@ -20,34 +19,11 @@ const news = [
   { date: '15 avril 2020', iso: '2020-04-15', title: 'À la rencontre de l’association Zazakely', src: 'zazakely', description: 'Dans le quartier de Mahazina, Zazakely agit pour la scolarisation des enfants.', url: '/2020/04/15/focus-asso-zazakely/' },
 ];
 
-function Spark({ className = '' }: { className?: string }) {
-  return <svg className={className} aria-hidden="true" viewBox="0 0 40 40" fill="none"><path d="M20 0v40M0 20h40M5.86 5.86l28.28 28.28m0-28.28L5.86 34.14" stroke="currentColor" strokeWidth="2.8"/></svg>;
-}
-
-function Brand() {
-  return <a className="brand" href="#accueil" aria-label="OSCAPE – Accueil"><img src="/images/logo.webp" alt="" width="41" height="41"/><span><b>OSCAPE<span className="brand-dot">.</span></b><small>LE RÉSEAU POUR L’ENFANCE</small></span></a>;
-}
-
 export default function Index() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [slide, setSlide] = useState(0);
   const photo = photos[slide];
   const changePhoto = (n: number) => setSlide((v) => (v + n + photos.length) % photos.length);
   return (
-    <div id="accueil">
-      <a className="skip" href="#contenu">Aller au contenu</a>
-      <header className="header">
-        <div className="shell header-inner flex items-center justify-between">
-          <Brand />
-          <nav id="navigation" aria-label="Navigation principale" className={`navigation ${menuOpen ? 'is-open' : ''}`}>
-            {nav.map(([label, url]) => <a key={url} href={url} onClick={() => setMenuOpen(false)}>{label}</a>)}
-            <a className="button dark-button mobile-donate" href={`${official}/faire-un-don/`}><Heart size={16} /> Faire un don</a>
-          </nav>
-          <a className="button dark-button header-donate" href={`${official}/faire-un-don/`}><Heart size={16}/> Faire un don</a>
-          <button type="button" className="menu-toggle" aria-controls="navigation" aria-expanded={menuOpen} aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
-        </div>
-      </header>
-
       <main id="contenu">
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-copy">
@@ -83,7 +59,7 @@ export default function Index() {
             <div className="eyebrow kicker"><Spark/> 01 / Le réseau OSCAPE</div>
             <h2>Un réseau local<br/>pour l’enfance<span>.</span></h2>
             <p>Actif depuis 2009 et fondé en 2011, l’OSCAPE rassemble des organisations de la société civile à Antsirabe. Le réseau les aide à partager leurs expériences, à se former et à défendre ensemble les droits des enfants.</p>
-            <a className="inline-link" href={`${official}/qui-sommes-nous/membres/`}>Rencontrer les associations membres <ArrowUpRight size={19}/></a>
+            <a className="inline-link" href="/qui-sommes-nous/membres/">Rencontrer les associations membres <ArrowUpRight size={19}/></a>
           </div>
           <div className="network-data">
             <div className="data-top"><span>Le réseau en chiffres</span><Spark/></div>
@@ -97,7 +73,7 @@ export default function Index() {
             <div className="eyebrow kicker"><Spark/> 02 / Sur le terrain</div>
             <div className="section-heading"><h2>Nos actions<span>.</span></h2><p>Quatre commissions pour mieux accompagner les enfants et les associations qui travaillent à leurs côtés.</p></div>
             <div className="actions-grid">
-              {actions.map(({icon: Icon, title, description, url, color}, i) => <a className={`action-card ${color}`} key={title} href={official + url}>
+              {actions.map(({icon: Icon, title, description, url, color}, i) => <a className={`action-card ${color}`} key={title} href={url}>
                 <div className="action-top"><Icon size={29} strokeWidth={1.75}/><span>0{i+1}</span></div><h3>{title}</h3><p>{description}</p><span className="card-arrow"><ArrowUpRight size={20}/></span>
               </a>)}
             </div>
@@ -106,21 +82,17 @@ export default function Index() {
 
         <section id="actualites" className="section shell">
           <div className="eyebrow kicker"><Spark/> 03 / La vie du réseau</div>
-          <div className="section-heading"><h2>Actualités<span>.</span></h2><a className="button outline-button" href={`${official}/actualites/`}>Toutes les actualités <ArrowUpRight size={18}/></a></div>
+          <div className="section-heading"><h2>Actualités<span>.</span></h2><a className="button outline-button" href="/actualites/">Toutes les actualités <ArrowUpRight size={18}/></a></div>
           <div className="news-grid">
-            {news.map(({date, iso, title, src, description, url}) => <article key={url}><a className="news-card" href={official + url}>
+            {news.map(({date, iso, title, src, description, url}) => <article key={url}><a className="news-card" href={url}>
               <div className="news-photo"><img loading="lazy" src={`/images/${src}.webp`} alt=""/></div><time dateTime={iso}>{date}</time><h3>{title}</h3><p>{description}</p><span className="inline-link">Lire l’article <ArrowUpRight size={17}/></span>
             </a></article>)}
           </div>
         </section>
 
         <section id="agir" className="engage">
-          <div className="shell engage-inner"><Spark className="engage-spark"/><div className="eyebrow kicker"><Spark/> 04 / S’engager</div><h2>Agir avec nous<span>.</span></h2><p>Vous pouvez soutenir le réseau par un don, devenir bénévole ou, si vous représentez une association, rejoindre l’OSCAPE.</p><div className="flex flex-wrap items-center gap-3"><a className="button dark-button" href={`${official}/faire-un-don/`}><Heart size={17}/> Faire un don <ArrowUpRight size={17}/></a><a className="button outline-button" href={`${official}/benevolat/`}>Devenir bénévole <ArrowUpRight size={17}/></a><a className="button outline-button" href={`${official}/qui-sommes-nous/adherer/`}>Adhérer au réseau <ArrowUpRight size={17}/></a></div></div>
+          <div className="shell engage-inner"><Spark className="engage-spark"/><div className="eyebrow kicker"><Spark/> 04 / S’engager</div><h2>Agir avec nous<span>.</span></h2><p>Vous pouvez soutenir le réseau par un don, devenir bénévole ou, si vous représentez une association, rejoindre l’OSCAPE.</p><div className="flex flex-wrap items-center gap-3"><a className="button dark-button" href="/faire-un-don/"><Heart size={17}/> Faire un don <ArrowUpRight size={17}/></a><a className="button outline-button" href="/benevolat/">Devenir bénévole <ArrowUpRight size={17}/></a><a className="button outline-button" href="/qui-sommes-nous/adherer/">Adhérer au réseau <ArrowUpRight size={17}/></a></div></div>
         </section>
       </main>
-      <footer className="footer">
-        <div className="shell"><div className="footer-grid"><div><Brand/><p>Organisation de la Société Civile d’Antsirabe Pour l’Enfance</p><span className="location"><MapPin size={16}/> Antsirabe, Madagascar</span></div><div><h2>Explorer</h2>{nav.map(([label, url]) => <a key={url} href={url}>{label}</a>)}</div><div><h2>Nous contacter</h2><a href={`${official}/contact/`}>Contacter l’OSCAPE <ArrowUpRight size={16}/></a><a href="https://www.facebook.com/ReseauOscape/"><Facebook size={16}/> Facebook</a><a href={`${official}/rapports-dactivites-de-loscape/`}>Rapports d’activité <ArrowUpRight size={16}/></a></div></div><div className="footer-end"><span>OSCAPE · Réseau pour l’enfance</span><a href={official}>Site officiel <ArrowUpRight size={15}/></a></div></div>
-      </footer>
-    </div>
   );
 }
