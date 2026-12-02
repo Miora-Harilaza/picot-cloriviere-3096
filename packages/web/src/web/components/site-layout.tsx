@@ -12,6 +12,7 @@ export function SiteLayout({children}: {children: ReactNode}) {
   return <div id="accueil">
     <a className="skip" href="#contenu">Aller au contenu</a>
     <SiteHeader />
+
     {children}
     <footer className="footer">
       <div className="shell"><div className="footer-grid">
